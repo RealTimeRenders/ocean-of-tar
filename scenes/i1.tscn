@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://c4rvt0okw2xtw"]
+
+[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="1_2ows3"]
+[ext_resource type="PackedScene" uid="uid://hhjnrc2sg7n0" path="res://scenes/test thingy.tscn" id="2_vc5bm"]
+[ext_resource type="PackedScene" uid="uid://bdnttd52mbqpv" path="res://scenes/nxt_lvl_tp.tscn" id="3_vc5bm"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="barly" parent="." instance=ExtResource("1_2ows3")]
+transform = Transform3D(1, 0, 0, 0, 0.8004741, 0, 0, 0, 1, 0, 2.399405, 0)
+
+[node name="Node3D" parent="." instance=ExtResource("2_vc5bm")]
+transform = Transform3D(2.5016735, 0, 0, 0, 0.97341526, -0.47865257, 0, 0.22904746, 2.034197, 0, 0, -2.354193)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.6266582, 0.49046806, -0.6055911, 0, 0.7771021, 0.6293747, 0.7792944, -0.3944028, 0.4869774, 0, 8.011923, 0)
+
+[node name="nxt lvl tp" parent="." instance=ExtResource("3_vc5bm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1203694, -11.404865)

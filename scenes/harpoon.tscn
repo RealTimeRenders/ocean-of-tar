@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://c7cj2dckqbieb"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_nrb4s"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.20784575, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.13388509, 0, 0, 0, 0.13388509, 0, 0, 0)
+layers = 2
+mesh = SubResource("BoxMesh_nrb4s")

@@ -1,0 +1,55 @@
+[gd_scene load_steps=6 format=3 uid="uid://bsymo77h0rkfl"]
+
+[ext_resource type="Script" uid="uid://cu463r24inqb2" path="res://scripts/harpoon_proj.gd" id="1_t0unp"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_u2hn1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t0unp"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nr0lr"]
+radius = 0.23216394
+
+[sub_resource type="BoxMesh" id="BoxMesh_wg8wg"]
+
+[node name="Node3D" type="CharacterBody3D" groups=["bobber"]]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_t0unp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.076, 0, 0, 0, 0.076, 0, 0, 0, 1.351, 0, 0, 0.3344617)
+mesh = SubResource("BoxMesh_u2hn1")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.3344617)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+transform = Transform3D(0.076, 0, 0, 0, 0.076, 0, 0, 0, 1.351, 0, 0, 0)
+shape = SubResource("BoxShape3D_t0unp")
+
+[node name="RigidBody3D2" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.3344617)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.38736105)
+shape = SubResource("SphereShape3D_nr0lr")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.048832953, 0, 0, 0, 0.03854639, 0.21789251, 0, -0.029980544, 0.28014734, 0, 0.12726483, -0.19091392)
+mesh = SubResource("BoxMesh_wg8wg")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-2.134556e-09, 0.03854639, 0.2178925, -0.048832953, -1.6849162e-09, -9.524384e-09, 0, -0.029980542, 0.28014734, 0.127, 0, -0.19053829)
+mesh = SubResource("BoxMesh_wg8wg")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.048832953, 0, 0, 0, 0.038533304, -0.21801472, 0, 0.029997358, 0.28005224, 0, -0.127, -0.19053829)
+mesh = SubResource("BoxMesh_wg8wg")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-2.1345559e-09, -0.0385333, -0.2180147, 0.04883295, -2.578335e-09, -1.1835191e-09, 0, -0.029997358, 0.28005224, -0.127, 0, -0.19053829)
+mesh = SubResource("BoxMesh_wg8wg")

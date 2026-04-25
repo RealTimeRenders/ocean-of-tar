@@ -1,0 +1,80 @@
+[gd_scene load_steps=8 format=3 uid="uid://sfv8qsxh5sya"]
+
+[ext_resource type="Texture2D" uid="uid://dnwmic814gqux" path="res://textures/im-really-sorry-for-this-but-whats-this-bird-v0-0lkzo44h5rce1.png.webp" id="1_i5s1t"]
+[ext_resource type="Script" uid="uid://msosdtig0stb" path="res://scripts/bobber.gd" id="1_rn3pg"]
+[ext_resource type="Texture2D" uid="uid://ildfb6rknhve" path="res://icon.svg" id="3_1y8pg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o8wi5"]
+albedo_texture = ExtResource("1_i5s1t")
+
+[sub_resource type="SphereMesh" id="SphereMesh_44ejl"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_q8giw"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_rn3pg"]
+radius = 0.29671097
+
+[node name="bobber" type="CharacterBody3D" groups=["bobber"]]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_rn3pg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_o8wi5")
+mesh = SubResource("SphereMesh_44ejl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_q8giw")
+
+[node name="fish_detector" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="fish_detector"]
+shape = SubResource("SphereShape3D_rn3pg")
+
+[node name="inputer" type="HBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -53.0
+offset_top = -74.0
+offset_right = 53.0
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="input" type="Button" parent="inputer"]
+layout_mode = 2
+text = "0"
+
+[node name="input2" type="Button" parent="inputer"]
+layout_mode = 2
+text = "0"
+
+[node name="input3" type="Button" parent="inputer"]
+layout_mode = 2
+text = "0"
+
+[node name="input4" type="Button" parent="inputer"]
+layout_mode = 2
+text = "0"
+
+[node name="Button5" type="Button" parent="inputer"]
+layout_mode = 2
+text = "0"
+
+[node name="pointer" type="TextureRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.5
+offset_top = -20.0
+offset_right = 19.5
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_1y8pg")
+expand_mode = 1

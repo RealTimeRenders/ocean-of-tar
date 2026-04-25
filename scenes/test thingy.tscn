@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://hhjnrc2sg7n0"]
+
+[ext_resource type="Texture2D" uid="uid://ildfb6rknhve" path="res://icon.svg" id="1_321rx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0lffv"]
+albedo_texture = ExtResource("1_321rx")
+
+[sub_resource type="BoxMesh" id="BoxMesh_my6ji"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ry8c0"]
+
+[node name="Node3D" type="Node3D"]
+transform = Transform3D(2.5016737, 0, 0, 0, 1, 0, 0, 0, 2.0897527, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(6.553996, 0, 0, 0, 0.36262614, 0, 0, 0, 9.289501, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_0lffv")
+mesh = SubResource("BoxMesh_my6ji")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D"]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D"]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.99999994, 0, 0, 0)
+shape = SubResource("BoxShape3D_ry8c0")

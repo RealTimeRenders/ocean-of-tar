@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://bn56ntdpofc6y"]
+
+[ext_resource type="Texture2D" uid="uid://d2c6idwdbvht" path="res://textures/59d35918ad10a3e7fc906c1423c60417.png" id="1_n6yr6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_682rw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8g0i4"]
+albedo_texture = ExtResource("1_n6yr6")
+
+[sub_resource type="BoxMesh" id="BoxMesh_nub35"]
+
+[node name="fish" type="RigidBody3D" groups=["fish"]]
+collision_layer = 2
+collision_mask = 2
+
+[node name="fish" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.23041272, 0, 0, 0, 0.23041272, 0, 0, 0, 0.48673427, 0, 0, 0)
+shape = SubResource("BoxShape3D_682rw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.23, 0, 0, 0, 0.23, 0, 0, 0, 0.487, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_8g0i4")
+mesh = SubResource("BoxMesh_nub35")

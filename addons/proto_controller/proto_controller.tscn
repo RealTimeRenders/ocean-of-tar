@@ -1,0 +1,86 @@
+[gd_scene load_steps=8 format=3 uid="uid://bs72ogkvdd7d6"]
+
+[ext_resource type="Script" uid="uid://dankycv6aas1o" path="res://addons/proto_controller/proto_controller.gd" id="1_ucva2"]
+[ext_resource type="PackedScene" uid="uid://c7cj2dckqbieb" path="res://scenes/harpoon.tscn" id="2_wr06p"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iof21"]
+albedo_color = Color(0.91806, 0.575202, 0.222449, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ucva2"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iof21"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="Environment" id="Environment_wr06p"]
+ambient_light_source = 2
+ambient_light_color = Color(0.07248088, 0.44449556, 0.5970368, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wr06p"]
+size = Vector3(0.07397461, 0.5080273, 1.6909485)
+
+[node name="barly" type="CharacterBody3D" groups=["player"]]
+script = ExtResource("1_ucva2")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+material_override = SubResource("StandardMaterial3D_iof21")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_ucva2")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_iof21")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+keep_aspect = 0
+cull_mask = 1
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Head"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SubViewport" type="SubViewport" parent="Head/SubViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="Camera3D2" type="Camera3D" parent="Head/SubViewportContainer/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+cull_mask = 2
+environment = SubResource("Environment_wr06p")
+fov = 85.4
+
+[node name="Node3D" parent="Head/SubViewportContainer/SubViewport/Camera3D2" instance=ExtResource("2_wr06p")]
+transform = Transform3D(-4.3711374e-08, 0, 0.99999976, 0, 0.800474, 0, -0.99999976, 0, -4.3711374e-08, 0.334847, -0.36471236, -0.4900519)
+
+[node name="knife" type="Area3D" parent="Head"]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, -1.6999999, 0)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Head/knife"]
+transform = Transform3D(1, 0, 0, 0, 1.0000002, 0, 0, 0, 1, 0.00041319645, 1.7698102, -1.0016463)
+shape = SubResource("BoxShape3D_wr06p")
+
+[node name="pause" type="VBoxContainer" parent="."]
+visible = false
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 67.0
+offset_bottom = 20.0
+grow_vertical = 2
+
+[node name="resume" type="Button" parent="pause"]
+layout_mode = 2
+text = "resume"
+
+[connection signal="pressed" from="pause/resume" to="." method="_on_resume_pressed"]

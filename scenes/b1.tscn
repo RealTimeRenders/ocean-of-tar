@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3 uid="uid://bf1hockxkewvx"]
+
+[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="1_2sovj"]
+[ext_resource type="PackedScene" uid="uid://dpdk07ev1u55q" path="res://scenes/ocean.tscn" id="2_nrb51"]
+[ext_resource type="PackedScene" uid="uid://hhjnrc2sg7n0" path="res://scenes/test thingy.tscn" id="3_b83ng"]
+[ext_resource type="PackedScene" uid="uid://bdnttd52mbqpv" path="res://scenes/nxt_lvl_tp.tscn" id="4_d0gwa"]
+[ext_resource type="PackedScene" uid="uid://bn56ntdpofc6y" path="res://scenes/fish.tscn" id="5_nrb51"]
+
+[node name="game" type="Node3D"]
+
+[node name="ProtoController" parent="." instance=ExtResource("1_2sovj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0066097733, 5.7972984, -0.02095966)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.7674562, 0.29338443, -0.5700321, 0, 0.88914496, 0.45762563, 0.6411014, -0.3512076, 0.6823798, -2.90276, 9.891735, 3.1585932)
+
+[node name="Node3D" parent="." instance=ExtResource("2_nrb51")]
+
+[node name="Node3D2" parent="." instance=ExtResource("3_b83ng")]
+transform = Transform3D(2.5016737, 0, 0, 0, 1, 0, 0, 0, 2.0897527, 0, 3.844306, 0)
+
+[node name="nxt lvl tp" parent="." instance=ExtResource("4_d0gwa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.221323, 9.083256)
+
+[node name="fish" parent="." instance=ExtResource("5_nrb51")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0227315, 5.6334724, -4.497532)
