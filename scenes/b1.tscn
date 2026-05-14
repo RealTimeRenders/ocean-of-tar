@@ -1,15 +1,36 @@
-[gd_scene load_steps=6 format=3 uid="uid://bf1hockxkewvx"]
+[gd_scene load_steps=9 format=3 uid="uid://bf1hockxkewvx"]
 
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="1_2sovj"]
+[ext_resource type="Script" uid="uid://dvpnqgcppc70h" path="res://scripts/game.gd" id="1_b83ng"]
 [ext_resource type="PackedScene" uid="uid://dpdk07ev1u55q" path="res://scenes/ocean.tscn" id="2_nrb51"]
 [ext_resource type="PackedScene" uid="uid://hhjnrc2sg7n0" path="res://scenes/test thingy.tscn" id="3_b83ng"]
 [ext_resource type="PackedScene" uid="uid://bdnttd52mbqpv" path="res://scenes/nxt_lvl_tp.tscn" id="4_d0gwa"]
-[ext_resource type="PackedScene" uid="uid://bn56ntdpofc6y" path="res://scenes/fish.tscn" id="5_nrb51"]
+[ext_resource type="PackedScene" uid="uid://bn56ntdpofc6y" path="res://scenes/trf.tscn" id="5_nrb51"]
+[ext_resource type="PackedScene" uid="uid://bjcfcnk5qiowf" path="res://scenes/pedistle.tscn" id="7_d0gwa"]
+[ext_resource type="PackedScene" uid="uid://dkvcg6ere3lob" path="res://scenes/basket.tscn" id="8_g2sk3"]
 
 [node name="game" type="Node3D"]
+script = ExtResource("1_b83ng")
 
-[node name="ProtoController" parent="." instance=ExtResource("1_2sovj")]
+[node name="Barly" parent="." instance=ExtResource("1_2sovj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0066097733, 5.7972984, -0.02095966)
+can_move = true
+has_gravity = true
+can_jump = true
+can_sprint = false
+can_freefly = false
+look_speed = 0.005
+base_speed = 7.0
+jump_velocity = 4.5
+sprint_speed = 10.0
+freefly_speed = 25.0
+input_left = "left"
+input_right = "right"
+input_forward = "forward"
+input_back = "backward"
+input_jump = "ui_accept"
+input_sprint = "sprint"
+input_freefly = "freefly"
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.7674562, 0.29338443, -0.5700321, 0, 0.88914496, 0.45762563, 0.6411014, -0.3512076, 0.6823798, -2.90276, 9.891735, 3.1585932)
@@ -22,5 +43,11 @@ transform = Transform3D(2.5016737, 0, 0, 0, 1, 0, 0, 0, 2.0897527, 0, 3.844306, 
 [node name="nxt lvl tp" parent="." instance=ExtResource("4_d0gwa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.221323, 9.083256)
 
-[node name="fish" parent="." instance=ExtResource("5_nrb51")]
+[node name="trf" parent="." instance=ExtResource("5_nrb51")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0227315, 5.6334724, -4.497532)
+
+[node name="Node3D3" parent="." instance=ExtResource("7_d0gwa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8995223, 4.0844426, 0)
+
+[node name="StaticBody3D" parent="." instance=ExtResource("8_g2sk3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9164486, 3.9617276, 3.7513213)

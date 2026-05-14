@@ -10,7 +10,7 @@ albedo_texture = ExtResource("1_321rx")
 [sub_resource type="BoxShape3D" id="BoxShape3D_ry8c0"]
 
 [node name="Node3D" type="Node3D"]
-transform = Transform3D(2.5016737, 0, 0, 0, 1, 0, 0, 0, 2.0897527, 0, 0, 0)
+transform = Transform3D(35.018238, 0, 0, 0, 1, 0, 0, 0, 29.2522, 0, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(6.553996, 0, 0, 0, 0.36262614, 0, 0, 0, 9.289501, 0, 0, 0)

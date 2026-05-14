@@ -6,6 +6,7 @@ var baiting = false
 var fish_input = []
 var fi_pointer = 0
 var reward = false
+var water_body = ""
 @onready var fih_dih: Area3D = $fish_detector
 @onready var inputer: HBoxContainer = $inputer
 @onready var input: Button = $inputer/input
@@ -35,7 +36,6 @@ func fish_rand():
 	print(fish_input)
 
 func fish():
-	# this isn't reading actions
 	if fish_input[fi_pointer] == 0 and Input.is_action_just_pressed("cast"):
 		
 			print("goober0")
@@ -45,6 +45,7 @@ func fish():
 			print("goober1")
 			fi_pointer += 1
 	elif fish_input[fi_pointer] == 2:
+		get_tree().get_first_node_in_group("player").water_body = water_body
 		fishing = false
 		baiting = false
 		reward = true
@@ -61,13 +62,14 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor() == true:
 		velocity.y = velocity.z * velocity.x * 0.1
 	
-	if position.y >= 0 and get_tree().get_first_node_in_group("player").paused == false:
+	if position.y >= 0 and get_tree().get_first_node_in_group("player").paused == false and get_tree().get_first_node_in_group("player").speaking == false:
 		velocity += get_gravity() * delta
 		velocity = velocity.move_toward(Vector3(0, velocity.y, 0), 0.1)
 	elif len(fih_dih.get_overlapping_areas()) > 0:
 		for body in fih_dih.get_overlapping_areas():
 			if body.name.find("water"):
 				velocity = velocity.move_toward(Vector3.ZERO, 200)
+				water_body = body.name.get_slice("_", 0)
 				if baiting == false:
 					bait()
 					baiting = true
@@ -85,7 +87,9 @@ func _physics_process(delta: float) -> void:
 		inputer.visible = false
 		pointer.visible = false
 	
-	if Input.is_action_just_pressed("cast") and get_tree().get_first_node_in_group("player").paused == false and fishing == false:
+	
+	
+	if Input.is_action_just_pressed("cast") and get_tree().get_first_node_in_group("player").paused == false and get_tree().get_first_node_in_group("player").speaking == false and fishing == false:
 		get_tree().get_first_node_in_group("player").casted = false
 		get_tree().get_first_node_in_group("bobber").queue_free()
 	move_and_slide()

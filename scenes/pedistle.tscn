@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://bjcfcnk5qiowf"]
+
+[ext_resource type="Script" uid="uid://dyx5ilgd6ro56" path="res://scripts/pedistle.gd" id="1_4bif7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ei1wm"]
+size = Vector3(1, 0.4, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4bif7"]
+
+[node name="Node3D" type="StaticBody3D" groups=["pedestal"]]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_4bif7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19999999, 0)
+shape = SubResource("BoxShape3D_ei1wm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.39999998, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("BoxMesh_4bif7")
+
+[node name="holder" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67170966, 0)

@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://s6f8aswypiv0"]
+[gd_scene load_steps=3 format=3 uid="uid://s6f8aswypiv0"]
 
 [ext_resource type="Script" uid="uid://dwhjio17birto" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="AudioStream" uid="uid://betfu0tbptaew" path="res://music/the charm of a lucky soul.ogg" id="2_ekxnf"]
 
 [node name="main_menu" type="Control"]
 layout_mode = 3
@@ -37,6 +38,11 @@ text = "options"
 layout_mode = 2
 text = "quit"
 
+[node name="music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_ekxnf")
+volume_db = -17.174
+
 [connection signal="pressed" from="VBoxContainer/start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="VBoxContainer/opt_b" to="." method="_on_opt_b_pressed"]
 [connection signal="pressed" from="VBoxContainer/quit_b" to="." method="_on_quit_b_pressed"]
+[connection signal="finished" from="music" to="." method="_on_music_finished"]

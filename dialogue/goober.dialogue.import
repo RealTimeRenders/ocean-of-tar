@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://d03jokikrm2cb"
+path="res://.godot/imported/goober.dialogue-0d37b05b4fdcfd16193f913912e4c99b.tres"
+
+[deps]
+
+source_file="res://dialogue/goober.dialogue"
+dest_files=["res://.godot/imported/goober.dialogue-0d37b05b4fdcfd16193f913912e4c99b.tres"]
+
+[params]
+
+defaults=true

@@ -1,21 +1,23 @@
-[gd_scene load_steps=5 format=3 uid="uid://bn56ntdpofc6y"]
+[gd_scene load_steps=6 format=3 uid="uid://bn56ntdpofc6y"]
 
-[ext_resource type="Texture2D" uid="uid://d2c6idwdbvht" path="res://textures/59d35918ad10a3e7fc906c1423c60417.png" id="1_n6yr6"]
+[ext_resource type="Script" uid="uid://didipfd05p70k" path="res://scripts/trf.gd" id="1_rqfah"]
+[ext_resource type="Texture2D" uid="uid://d2c6idwdbvht" path="res://textures/59d35918ad10a3e7fc906c1423c60417.png" id="2_qdnux"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_682rw"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_rqfah"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8g0i4"]
-albedo_texture = ExtResource("1_n6yr6")
+albedo_texture = ExtResource("2_qdnux")
 
 [sub_resource type="BoxMesh" id="BoxMesh_nub35"]
 
-[node name="fish" type="RigidBody3D" groups=["fish"]]
+[node name="trf" type="RigidBody3D" groups=["fish"]]
 collision_layer = 2
 collision_mask = 2
+script = ExtResource("1_rqfah")
 
 [node name="fish" type="CollisionShape3D" parent="."]
 transform = Transform3D(0.23041272, 0, 0, 0, 0.23041272, 0, 0, 0, 0.48673427, 0, 0, 0)
-shape = SubResource("BoxShape3D_682rw")
+shape = SubResource("BoxShape3D_rqfah")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.23, 0, 0, 0, 0.23, 0, 0, 0, 0.487, 0, 0, 0)

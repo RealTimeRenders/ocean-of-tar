@@ -1,0 +1,18 @@
+~ start
+Goober: [[Hi|Hello|Howdy]]! im goober!
+Goober: the test character!
+Goober: hey...
+Goober: how about you get me three fish?
+- yes
+	Goober: [[yay!|yippee!]] i can have fish!
+	set GlobalParameters.goober["gets_fish"] = true
+- no
+	Goober: oh... ok :(
+
+=> END
+
+~ gets_fish
+Goober: hi :3
+Goober: do you you have fish?
+
+~ have_fish

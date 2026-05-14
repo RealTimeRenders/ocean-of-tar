@@ -1,9 +1,10 @@
 extends Control
 
+@onready var music: AudioStreamPlayer = $music
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	music.play()
 
 
 func _on_start_pressed():
@@ -16,3 +17,8 @@ func _on_quit_b_pressed():
 
 func _on_opt_b_pressed() -> void:
 	pass # Replace with function body.
+
+
+func _on_music_finished() -> void:
+	music.stream = preload("res://music/the charm of a lucky soul (loop).ogg")
+	music.play()

@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://dyc6prwggjg3p"]
+
+[ext_resource type="Texture2D" uid="uid://ynv1qq6rgwoo" path="res://textures/a9cfce2c8d66d212febc69b48d831379.jpg" id="1_31850"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fkw7t"]
+albedo_texture = ExtResource("1_31850")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_0deqm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_31850"]
+size = Vector3(127, 1.444519, 127)
+
+[node name="lake" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(62.775, 0, 0, 0, 1, 0, 0, 0, 62.775, 0, 0, 0)
+layers = 2
+material_override = SubResource("StandardMaterial3D_fkw7t")
+mesh = SubResource("PlaneMesh_0deqm")
+
+[node name="lake_water" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="lake_water"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20000648, -0.7777405, 0)
+shape = SubResource("BoxShape3D_31850")

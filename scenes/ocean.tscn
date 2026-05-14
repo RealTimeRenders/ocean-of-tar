@@ -10,7 +10,7 @@ albedo_texture = ExtResource("1_7i2eo")
 [sub_resource type="BoxShape3D" id="BoxShape3D_7i2eo"]
 size = Vector3(501, 44, 501)
 
-[node name="Node3D" type="Node3D"]
+[node name="ocean" type="Node3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
@@ -18,8 +18,8 @@ transform = Transform3D(-500, 1.509958e-07, 0, -7.5497905e-05, -1, 0, 0, 0, 500,
 material_override = SubResource("StandardMaterial3D_fiuhb")
 mesh = SubResource("BoxMesh_mn261")
 
-[node name="ocean" type="Area3D" parent="."]
+[node name="ocean_water" type="Area3D" parent="."]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ocean"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ocean_water"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -21.5, 0)
 shape = SubResource("BoxShape3D_7i2eo")

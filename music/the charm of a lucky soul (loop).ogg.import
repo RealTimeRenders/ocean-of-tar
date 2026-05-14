@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://8f3143qtdxgb"
+path="res://.godot/imported/the charm of a lucky soul (loop).ogg-c93d3494abb85bee710909be1f1a0934.oggvorbisstr"
+
+[deps]
+
+source_file="res://music/the charm of a lucky soul (loop).ogg"
+dest_files=["res://.godot/imported/the charm of a lucky soul (loop).ogg-c93d3494abb85bee710909be1f1a0934.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

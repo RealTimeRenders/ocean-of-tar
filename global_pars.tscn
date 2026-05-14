@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://d2csdd828v8by"]
+
+[ext_resource type="Script" uid="uid://dsaf6pk87uyot" path="res://global parameters.gd" id="1_q6peh"]
+
+[node name="global_pars" type="Node3D"]
+script = ExtResource("1_q6peh")

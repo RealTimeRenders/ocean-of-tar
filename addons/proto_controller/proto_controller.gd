@@ -5,13 +5,22 @@
 
 extends CharacterBody3D
 
+class_name PlayerController
+
 @onready var game: Node3D = $".."
-@onready var knife: Area3D = $Head/knife
+@onready var knife: RayCast3D = $Head/knife
 @onready var root: Window = $"../.."
 @onready var pause_m: VBoxContainer = $pause
+@onready var redicle: CenterContainer = $Control/CenterContainer
+@export var carrier: Marker3D
+@onready var fish_label_con: VBoxContainer = $"fish label con"
+var held_fish: Fish
+const global_pars = preload("res://global_pars.tscn")
 const bobber = preload("res://scenes/bobber.tscn")
 const h_proj = preload("res://scenes/harpoon_proj.tscn")
-const fish = preload("res://scenes/fish.tscn")
+const trf = preload("res://scenes/trf.tscn")
+const tyf = preload("res://scenes/tyf.tscn")
+const fish_label = preload("res://scenes/fish_label.tscn")
 var casted = false
 var tools = ["rod", "harpoon", "knife"]
 #^gonna be useful at some point (need a "reader" thingie or smt)
@@ -19,7 +28,14 @@ var tool = 0
 #0 - rod
 #1 - harpoon
 #2 - knife
+var speaking = false
 var paused = false
+var water_body = ""
+var fish_chances = []
+var total_fish = 0
+var fi_pointer = 0
+var fs_number = 0
+var fish_to_spawn = ""
 
 
 ## Can we move around?
@@ -75,13 +91,36 @@ func _ready() -> void:
 	look_rotation.y = rotation.y
 	look_rotation.x = head.rotation.x
 
-func find_tool():
-	pass
+func talk():
+	speaking = true
+	var npc = knife.get_collider()
+	npc.talk()
+
+func find_water():
+	var global_pars_inst = global_pars.instantiate()
+	fish_chances = global_pars_inst.waters[water_body]
+	print(fish_chances)
+	total_fish = 0
+	for fish in fish_chances:
+		total_fish += fish
+	print(total_fish)
+	fs_number = randi() % total_fish + 1
+	print(fs_number)
+	if fs_number <= fish_chances[0]:
+		fish_to_spawn = "trf"
+	elif fs_number > fish_chances[0] and fs_number <= total_fish:
+		fish_to_spawn = "tyf"
+	print(fish_to_spawn)
 
 func spawn_fish():
-	var fish_inst = fish.instantiate()
-	game.add_child(fish_inst)
-	fish_inst.position = position 
+	if fish_to_spawn == "trf":
+		var trf_inst = trf.instantiate()
+		trf_inst.position = position
+		game.add_child(trf_inst)
+	elif fish_to_spawn == "tyf":
+		var tyf_inst = tyf.instantiate()
+		tyf_inst.position = position
+		game.add_child(tyf_inst)
 
 func pause():
 	pause_m.visible = true
@@ -122,9 +161,9 @@ func shoot():
 	# i tried using "* ((tan(head.rotation.x) * sin(head.rotation.x) * -0.76) + 1)" bro :(
 
 func cut():
-	for body in knife.get_overlapping_bodies():
-		if body.get_groups().has("fish") == true:
-			body.queue_free()
+	if knife.get_collider() != null:
+		if knife.get_collider().get_groups().has("fish") == true:
+			knife.get_collider().queue_free()
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Mouse capturing
@@ -182,14 +221,14 @@ func _physics_process(delta: float) -> void:
 		velocity.x = 0
 		velocity.y = 0
 	
-	if Input.is_action_just_pressed("nxt tool") and tool < 3:
+	if Input.is_action_just_pressed("nxt tool") and tool < 2:
 		tool += 1
 		print(tool)
 	if Input.is_action_just_pressed("prv tool") and tool > 0:
 		tool -= 1
 		print(tool)
 	
-	if Input.is_action_just_pressed("cast") and paused == false:
+	if Input.is_action_just_pressed("cast") and paused == false and speaking == false:
 		if tool == 0:
 			if casted == false:
 				cast()
@@ -203,10 +242,86 @@ func _physics_process(delta: float) -> void:
 	
 	if get_tree().get_first_node_in_group("bobber"):
 		if get_tree().get_first_node_in_group("bobber").reward == true:
+			find_water()
 			spawn_fish()
+	
+	if Input.is_action_just_pressed("punch") and paused == false and speaking == false:
+		var target_fish
+		if knife.get_collider() != null and held_fish == null:
+				if knife.get_collider().get_groups().has("npc") == true:
+					print("garble")
+					talk()
+				elif knife.get_collider().get_groups().has("fish") == true:
+					target_fish = knife.get_collider()
+					if knife.get_collider().picked_up == false:
+						print("oober")
+						held_fish = target_fish
+						target_fish.pick_up()
+						if held_fish.on_ped == true:
+							held_fish.pedestal.is_holding = false
+							held_fish.pedestal.fish = ""
+							held_fish.on_ped = false
+							for child in fish_label_con.get_children():
+								child.queue_free()
+				elif knife.get_collider().get_groups().has("basket") == true:
+					knife.get_collider().release()
+					for child in fish_label_con.get_children():
+						child.queue_free()
+		elif held_fish:
+			if knife.get_collider() != null:
+				if knife.get_collider().get_groups().has("pedestal") == true:
+					if knife.get_collider().is_holding == false:
+						print("should hold")
+						held_fish.pedestal = knife.get_collider()
+						held_fish.put_on_ped()
+						held_fish = null
+				elif knife.get_collider().get_groups().has("basket") == true:
+					print("should hold")
+					held_fish.basket = knife.get_collider()
+					held_fish.put_in_bsk()
+					held_fish = null
+				else:
+					held_fish.throw()
+					held_fish = null
+			else: 
+				held_fish.throw()
+				held_fish = null
+				#held_fish.velocity.y = sin(head.rotation.x) * 10
+				#held_fish.velocity.x = (sin(rotation.y) * -10) * cos(head.rotation.x)
+				#held_fish.velocity.z = (cos(rotation.y) * -10) * cos(head.rotation.x)
+	
+	check_for_fish()
+		
+		#if fish_label_con.get_child_count() != 0:
+			#for i in fish_label_con.get_child_count():
+				#fish_label_con.get_child(i)
+	#redicle.dot_rad = move_toward(redicle.dot_rad, 1, 0.05)
 	
 	# Use velocity to actually move
 	move_and_slide()
+
+func check_for_fish():
+	if knife.get_collider() != null:
+		if knife.get_collider().get_groups().has("pedestal") == true:
+			if knife.get_collider().fish != null and fish_label_con.get_child_count() == 0:
+				var fl_inst = fish_label.instantiate()
+				fl_inst.text = knife.get_collider().fish
+				fish_label_con.add_child(fl_inst)
+		elif knife.get_collider().get_groups().has("basket") == true:
+			if knife.get_collider().fish != null:
+				if len(knife.get_collider().fish) > fish_label_con.get_child_count():
+					for child in fish_label_con.get_children():
+							child.queue_free()
+					for fish in len(knife.get_collider().fish):
+						var fl_inst = fish_label.instantiate()
+						fl_inst.text = knife.get_collider().fish[fish]
+						fish_label_con.add_child(fl_inst)
+		else:
+			for child in fish_label_con.get_children():
+				child.queue_free()
+	else:
+		for child in fish_label_con.get_children():
+			child.queue_free()
 
 ## Rotate us to look around.
 ## Base of controller rotates around y (left/right). Head rotates around x (up/down).

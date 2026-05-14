@@ -1,0 +1,95 @@
+[gd_scene load_steps=8 format=3 uid="uid://drgge807l4kx3"]
+
+[ext_resource type="Script" uid="uid://bpr03blxnolhv" path="res://level scripts/l_1.gd" id="1_4mwb2"]
+[ext_resource type="PackedScene" uid="uid://dpdk07ev1u55q" path="res://scenes/ocean.tscn" id="1_j0xu3"]
+[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="3_cn4gc"]
+[ext_resource type="PackedScene" uid="uid://dkvcg6ere3lob" path="res://scenes/basket.tscn" id="4_5vdc2"]
+[ext_resource type="PackedScene" uid="uid://bjcfcnk5qiowf" path="res://scenes/pedistle.tscn" id="5_4mwb2"]
+[ext_resource type="AudioStream" uid="uid://c7ahrkhaft8dh" path="res://music/the tutorial (187).ogg" id="6_l8j0n"]
+[ext_resource type="PackedScene" uid="uid://rp841cm4bk64" path="res://scenes/goober.tscn" id="7_l8j0n"]
+
+[node name="l1" type="Node3D"]
+script = ExtResource("1_4mwb2")
+
+[node name="barly" parent="." instance=ExtResource("3_cn4gc")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 5.5125866, 0)
+
+[node name="ocean" parent="." instance=ExtResource("1_j0xu3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.99269736, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0075683594, 0, 0)
+use_collision = true
+collision_layer = 3
+collision_mask = 3
+size = Vector3(49.015137, 1, 49)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 10)
+use_collision = true
+collision_layer = 3
+collision_mask = 3
+size = Vector3(8, 4, 1)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 4, 10)
+use_collision = true
+collision_layer = 3
+collision_mask = 3
+size = Vector3(2, 1, 1)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 4.75, 12.75)
+use_collision = true
+collision_layer = 3
+collision_mask = 3
+size = Vector3(11, 0.5, 6.5)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.5, 15.5)
+use_collision = true
+collision_layer = 3
+collision_mask = 3
+size = Vector3(10, 4, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.5, 2.5, 13.25)
+use_collision = true
+collision_layer = 3
+collision_mask = 3
+size = Vector3(5.5, 4, 1)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.5, 2.5, 12.25)
+use_collision = true
+collision_layer = 3
+collision_mask = 3
+size = Vector3(5.5, 4, 1)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.25920835, -0.53802955, -0.80208194, 0.02326385, -0.82674694, 0.56209284, -0.9655411, -0.16435859, -0.20178303, -18.52854, 9.990719, 17.038404)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1857762, 2.2377207, 10.842819)
+
+[node name="StaticBody3D" parent="." instance=ExtResource("4_5vdc2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0.5, 11.200001)
+
+[node name="Node3D" parent="." instance=ExtResource("5_4mwb2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0.5, 14.3)
+
+[node name="Node3D2" parent="." instance=ExtResource("5_4mwb2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.5, 14.3)
+
+[node name="Node3D3" parent="." instance=ExtResource("5_4mwb2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 14.3)
+
+[node name="Node3D4" parent="." instance=ExtResource("5_4mwb2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.5, 14.3)
+
+[node name="music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_l8j0n")
+parameters/looping = true
+
+[node name="goober" parent="." instance=ExtResource("7_l8j0n")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.69034, 0.49999905, 8.774203)
